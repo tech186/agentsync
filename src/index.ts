@@ -41,6 +41,7 @@ program
   .description("Generate tool instructions")
   .option("--dry-run")
   .option("--watch")
+  .option("--force", "Replace existing hand-written instruction files")
   .option("--only <targets>")
   .action((options) => execute((cwd, logger) => runSync(cwd, options, logger)));
 program
