@@ -8,13 +8,18 @@ import type { Logger } from "../utils/logger.js";
 export interface SyncOptions {
   watch?: boolean;
   dryRun?: boolean;
+  force?: boolean;
   only?: string;
 }
 
 async function executeOnce(cwd: string, options: SyncOptions, logger: Logger): Promise<number> {
   const { config } = await loadConfig(cwd);
   const only = options.only ? parseTargetList(options.only) : undefined;
-  const result = await syncRepository(cwd, config, { dryRun: options.dryRun, only });
+  const result = await syncRepository(cwd, config, {
+    dryRun: options.dryRun,
+    force: options.force,
+    only,
+  });
 
   if (logger.json) {
     logger.outputJson({

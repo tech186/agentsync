@@ -159,8 +159,7 @@ export async function runImport(
   );
 
   mdcFiles.sort((a, b) => a.localeCompare(b, "en"));
-  for (let idx = 0; idx < mdcFiles.length; idx++) {
-    const mdcFile = mdcFiles[idx]!;
+  for (const [idx, mdcFile] of mdcFiles.entries()) {
     const relSource = toPosixPath(path.posix.join(".cursor/rules", mdcFile));
     const raw = await readTextIfExists(path.resolve(cursorDir, mdcFile));
     if (raw === null) continue;
