@@ -1,34 +1,67 @@
-# AgentSync
+<div align="center">
+  <img src="./assets/agentsync-banner.svg" alt="AgentSync — one source for AI coding instructions" width="100%" />
+  <p>
+    <a href="https://github.com/tech186/agentsync/actions/workflows/ci.yml"><img src="https://github.com/tech186/agentsync/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <img src="https://img.shields.io/badge/License-MIT-37a987?style=flat-square" alt="MIT license" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Node.js-18%2B-43853d?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  </p>
+  <strong>One canonical rule directory. Consistent instructions across AI coding tools.</strong>
+</div>
 
-Synchronize AI coding-agent instructions from one canonical directory.
+## Overview
 
-## Features
+AgentSync is a TypeScript CLI that turns shared Markdown rules into tool-specific instruction files. Keep your conventions in <code>.agents/rules/</code> and use CI to detect drift in generated files.
 
-- Generate instructions for Codex, Claude Code, Cursor, GitHub Copilot, Windsurf and Gemini.
-- Import existing instructions with tool-specific routing.
-- Check generated files for drift in CI.
-- Preview changes, watch rules and estimate token usage.
+## Supported tools
 
-## Getting started
+| Tool | Generated file |
+| --- | --- |
+| OpenAI Codex | <code>AGENTS.md</code> |
+| Claude Code | <code>CLAUDE.md</code> |
+| Cursor | <code>.cursor/rules/*.mdc</code> |
+| GitHub Copilot | <code>.github/copilot-instructions.md</code> |
+| Windsurf | <code>.windsurfrules</code> |
+| Gemini | <code>GEMINI.md</code> |
 
-Requires Node.js 18 or newer.
+## Quick start
 
-```sh
-npm install
+Requires Node.js 18 or newer. Build from source and point the CLI at your repository.
+
+~~~sh
+git clone https://github.com/tech186/agentsync.git
+cd agentsync
+npm ci
 npm run build
-node dist/index.js init --yes
-node dist/index.js sync --dry-run
-node dist/index.js sync
-node dist/index.js check
-```
+node dist/index.js --cwd /path/to/your/repo init --yes
+node dist/index.js --cwd /path/to/your/repo sync --dry-run
+node dist/index.js --cwd /path/to/your/repo sync
+node dist/index.js --cwd /path/to/your/repo check
+~~~
 
-For an existing repository, preview `node dist/index.js import --dry-run` before importing. Review generated changes before committing them.
+### Terminal example
 
-## Rules
+Illustrative workflow after initializing a repository.
 
-Put Markdown files in `.agents/rules/`. Optional frontmatter controls ordering and target selection.
+~~~text
+$ node dist/index.js sync --dry-run
+agentsync sync (dry-run)
+~ Would update AGENTS.md
+~ Would update CLAUDE.md
+~ Would update .cursor/rules/general.mdc
 
-```yaml
+$ node dist/index.js sync
+agentsync sync
+✓ Updated AGENTS.md
+✓ Updated CLAUDE.md
+✓ Updated .cursor/rules/general.mdc
+~~~
+
+## Rule format
+
+Create a Markdown file in <code>.agents/rules/</code> with optional YAML frontmatter.
+
+~~~markdown
 ---
 description: TypeScript conventions
 globs: ["src/**/*.ts"]
@@ -36,32 +69,39 @@ alwaysApply: false
 targets: ["codex", "cursor"]
 priority: 10
 ---
-```
 
-Add instructions below the frontmatter. Rules without targets apply to all enabled targets.
+- Prefer explicit types at public module boundaries.
+- Run relevant tests after changes.
+~~~
+
+Rules are ordered by priority and filename. Omit <code>targets</code> to include a rule in every enabled target. Use <code>import --dry-run</code> to preview migration of existing instructions.
 
 ## Commands
 
-- `init` creates starter configuration and rules.
-- `sync` generates instructions. Use `--dry-run`, `--watch` or `--only codex,cursor`.
-- `check` exits with 1 when generated output differs.
-- `import` migrates existing instructions. Use `--dry-run` to preview.
-- `stats` estimates token usage.
+| Command | Purpose |
+| --- | --- |
+| <code>init --yes</code> | Create starter configuration and rules |
+| <code>sync</code> | Generate instruction files |
+| <code>sync --dry-run</code> | Preview changes |
+| <code>sync --watch</code> | Regenerate on rule changes |
+| <code>check</code> | Verify generated output for CI |
+| <code>import --dry-run</code> | Preview migration |
+| <code>stats</code> | Estimate token usage |
 
-Global options include `--cwd <dir>`, `--json` and `--quiet`.
+Use <code>--json</code> for machine-readable output and <code>--only codex,cursor</code> to select targets for sync or check.
 
 ## Development
 
-```sh
+~~~sh
 npm ci
 npm run typecheck
 npm run lint
 npm run build
 npm test
-```
+~~~
 
-Open an issue with a minimal example for bugs or feature requests. Pull requests with tests are welcome.
+Issues and pull requests with reproducible examples are welcome.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](./LICENSE)
