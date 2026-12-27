@@ -1,0 +1,44 @@
+{
+  "name": "agentsync",
+  "version": "0.1.0",
+  "description": "Synchronize AI coding-agent instructions across tools.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "agentsync": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tech186/agentsync.git"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --no-config --format esm --target node18 --out-dir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "commander": "^13.1.0",
+    "gray-matter": "^4.0.3",
+    "picocolors": "^1.1.1",
+    "tinyglobby": "^0.2.17",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.20.8",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
