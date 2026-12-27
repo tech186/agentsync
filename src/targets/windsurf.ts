@@ -1,0 +1,1 @@
+// AgentSync Windsurf target
