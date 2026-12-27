@@ -14,8 +14,8 @@ describe("Cursor rule frontmatter", () => {
       },
     );
     const [output] = compileCursorMdc([rule]);
-    expect(output).toBeDefined();
-    const parsed = matter(output!.content);
+    if (!output) throw new Error("Expected a Cursor output");
+    const parsed = matter(output.content);
     expect(parsed.data.description).toBe("Types: conventions");
     expect(parsed.data.globs).toEqual(["src/**/*.ts", "tests/*.{ts,tsx}"]);
     expect(parsed.data.alwaysApply).toBe(false);

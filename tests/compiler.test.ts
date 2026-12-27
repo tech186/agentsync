@@ -145,7 +145,7 @@ targets: ["codex"]
     expect(await pathExists(path.join(tempDir, ".cursor/rules/temp.mdc"))).toBe(true);
 
     // Real sync removes stale generated file and preserves manual .mdc
-    await syncRepository(tempDir, DEFAULT_CONFIG);
+    await syncRepository(tempDir, DEFAULT_CONFIG, { force: true });
     expect(await pathExists(path.join(tempDir, ".cursor/rules/temp.mdc"))).toBe(false);
     expect(await pathExists(manualMdcPath)).toBe(true);
     expect((await checkRepository(tempDir, DEFAULT_CONFIG)).passed).toBe(true);
