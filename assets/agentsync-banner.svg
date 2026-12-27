@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-label="AgentSync: one source for AI coding instructions">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#19344a"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8ca9bd" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1000" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1000" height="320" rx="18" fill="url(#grid)"/>
+  <rect x="40" y="40" width="118" height="28" rx="14" fill="#23483f"/>
+  <text x="99" y="59" text-anchor="middle" fill="#6ee7bd" font-family="Arial,sans-serif" font-weight="700" font-size="12" letter-spacing="1">CLI TOOL</text>
+  <text x="38" y="147" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-3">AgentSync</text>
+  <text x="42" y="191" fill="#b9cadb" font-family="Arial,sans-serif" font-size="23">One source for AI coding instructions.</text>
+  <text x="42" y="268" fill="#6ee7bd" font-family="Consolas,monospace" font-size="16">.agents/rules/  →  your tools</text>
+  <g fill="none" stroke="#56c9a6" stroke-width="2"><path d="M686 160H740V80H790 M740 160H790 M740 160V240H790"/></g>
+  <g font-family="Consolas,monospace" font-size="15">
+    <rect x="550" y="133" width="136" height="54" rx="9" fill="#203b46" stroke="#56c9a6"/>
+    <text x="618" y="165" text-anchor="middle" fill="#a7f3d0">rules</text>
+    <g fill="#1a293b" stroke="#537086"><rect x="790" y="58" width="163" height="44" rx="8"/><rect x="790" y="138" width="163" height="44" rx="8"/><rect x="790" y="218" width="163" height="44" rx="8"/></g>
+    <g fill="#d9e6f2" text-anchor="middle"><text x="871" y="85">Codex</text><text x="871" y="165">Cursor</text><text x="871" y="245">Claude Code</text></g>
+  </g>
+</svg>
