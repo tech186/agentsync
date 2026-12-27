@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/agentsync-banner.svg" alt="AgentSync — one source for AI coding instructions" width="100%" />
+  <img src="./assets/agentsync-banner.svg" alt="AgentSync animated rule pipeline" width="100%" />
   <p>
     <a href="https://github.com/tech186/agentsync/actions/workflows/ci.yml"><img src="https://github.com/tech186/agentsync/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <img src="https://img.shields.io/badge/License-MIT-37a987?style=flat-square" alt="MIT license" />
@@ -11,22 +11,22 @@
 
 ## Overview
 
-AgentSync is a TypeScript CLI that turns shared Markdown rules into tool-specific instruction files. Keep your conventions in <code>.agents/rules/</code> and use CI to detect drift in generated files.
+AgentSync compiles shared Markdown rules into tool-specific instruction files. Preview changes, check generated output in CI, and estimate instruction size from the command line.
 
 ## Supported tools
 
 | Tool | Generated file |
 | --- | --- |
-| OpenAI Codex | <code>AGENTS.md</code> |
-| Claude Code | <code>CLAUDE.md</code> |
-| Cursor | <code>.cursor/rules/*.mdc</code> |
-| GitHub Copilot | <code>.github/copilot-instructions.md</code> |
-| Windsurf | <code>.windsurfrules</code> |
-| Gemini | <code>GEMINI.md</code> |
+| OpenAI Codex | AGENTS.md |
+| Claude Code | CLAUDE.md |
+| Cursor | .cursor/rules/*.mdc |
+| GitHub Copilot | .github/copilot-instructions.md |
+| Windsurf | .windsurfrules |
+| Gemini | GEMINI.md |
 
 ## Quick start
 
-Requires Node.js 18 or newer. Build from source and point the CLI at your repository.
+Requires Node.js 18 or newer. Build from source and point the CLI at a new repository.
 
 ~~~sh
 git clone https://github.com/tech186/agentsync.git
@@ -39,27 +39,21 @@ node dist/index.js --cwd /path/to/your/repo sync
 node dist/index.js --cwd /path/to/your/repo check
 ~~~
 
-### Terminal example
+### Existing instructions
 
-Illustrative workflow after initializing a repository.
+Preview migration before importing. Review the canonical rules and generated differences before replacing existing files.
 
-~~~text
-$ node dist/index.js sync --dry-run
-agentsync sync (dry-run)
-~ Would update AGENTS.md
-~ Would update CLAUDE.md
-~ Would update .cursor/rules/general.mdc
-
-$ node dist/index.js sync
-agentsync sync
-✓ Updated AGENTS.md
-✓ Updated CLAUDE.md
-✓ Updated .cursor/rules/general.mdc
+~~~sh
+node dist/index.js --cwd /path/to/your/repo import --dry-run
+node dist/index.js --cwd /path/to/your/repo import
+node dist/index.js --cwd /path/to/your/repo sync --dry-run
 ~~~
+
+Sync preserves differing hand-written instruction files by default and reports conflicts before writing any targets. After reviewing and backing up those files, use sync --force to replace them. Generated files can be updated normally without --force.
 
 ## Rule format
 
-Create a Markdown file in <code>.agents/rules/</code> with optional YAML frontmatter.
+Create Markdown files in .agents/rules/ with optional YAML frontmatter.
 
 ~~~markdown
 ---
@@ -74,21 +68,22 @@ priority: 10
 - Run relevant tests after changes.
 ~~~
 
-Rules are ordered by priority and filename. Omit <code>targets</code> to include a rule in every enabled target. Use <code>import --dry-run</code> to preview migration of existing instructions.
+Rules are ordered by priority and filename. Omit targets to include a rule in every enabled target. Glob hints are preserved in formats supported by each tool.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| <code>init --yes</code> | Create starter configuration and rules |
-| <code>sync</code> | Generate instruction files |
-| <code>sync --dry-run</code> | Preview changes |
-| <code>sync --watch</code> | Regenerate on rule changes |
-| <code>check</code> | Verify generated output for CI |
-| <code>import --dry-run</code> | Preview migration |
-| <code>stats</code> | Estimate token usage |
+| init --yes | Create starter configuration and rules |
+| sync | Generate instruction files |
+| sync --dry-run | Preview changes without writing |
+| sync --force | Replace conflicting hand-written files |
+| sync --watch | Regenerate on rule changes |
+| check | Verify generated output for CI |
+| import --dry-run | Preview migration |
+| stats | Estimate token usage |
 
-Use <code>--json</code> for machine-readable output and <code>--only codex,cursor</code> to select targets for sync or check.
+Global options include --cwd, --json and --quiet. Use --only codex,cursor with sync or check to select targets.
 
 ## Development
 
