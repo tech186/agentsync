@@ -137,10 +137,28 @@ export async function compileRepository(
 export async function syncRepository(
   cwd: string,
   config: AgentSyncConfig,
-  options: { dryRun?: boolean; only?: TargetName[] } = {},
+  options: { dryRun?: boolean; force?: boolean; only?: TargetName[] } = {},
 ): Promise<SyncResult> {
   const compiled = await compileRepository(cwd, config, { only: options.only });
   const actions: SyncFileAction[] = [];
+
+  // Check every destination before writing so an existing hand-written file
+  // cannot leave the repository partially updated.
+  if (!options.dryRun && !options.force) {
+    const conflicts: string[] = [];
+    for (const file of compiled.files) {
+      const existing = await readTextIfExists(path.resolve(cwd, file.relativePath));
+      if (existing !== null && existing !== file.content && !extractBannerHash(existing)) {
+        conflicts.push(file.relativePath);
+      }
+    }
+    if (conflicts.length > 0) {
+      throw new Error(
+        `Refusing to overwrite existing instruction files: ${conflicts.join(", ")}. ` +
+          "Import or back up those files first, then use sync --force to replace them.",
+      );
+    }
+  }
 
   for (const file of compiled.files) {
     const absPath = path.resolve(cwd, file.relativePath);
